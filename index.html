@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRA Resources — Cyber Resilience Act</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --ink: #1a1410;
+      --red: #8b1a1a;
+      --red-light: #c5362a;
+      --rule: #c8bfb0;
+      --muted: #6b5f52;
+      --accent-bg: #e8e0d0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Subtle grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    /* Header */
+    header {
+      border-top: 3px solid var(--red);
+      padding-top: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 em {
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 0.75rem;
+    }
+
+    /* Section */
+    section {
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    section:nth-child(1) { animation-delay: 0.05s; }
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.15s; }
+    section:nth-child(4) { animation-delay: 0.2s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-label {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 2px;
+      margin-bottom: 1.25rem;
+    }
+
+    hr.rule {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Resource cards */
+    .resource {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      transition: background 0.15s;
+    }
+
+    .resource:last-child {
+      border-bottom: none;
+    }
+
+    .resource-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .resource-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--red-light);
+      text-decoration: none;
+      margin-top: 0.35rem;
+      word-break: break-all;
+      transition: color 0.15s;
+    }
+
+    .resource-link:hover {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    .resource-link::before {
+      content: '→';
+      font-style: normal;
+      flex-shrink: 0;
+    }
+
+    /* Featured top card */
+    .featured-card {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .featured-card .resource-title {
+      color: #f5f0e8;
+      font-size: 1rem;
+      font-family: 'DM Serif Display', serif;
+      margin-bottom: 0.4rem;
+    }
+
+    .featured-card .resource-desc {
+      color: #c8bfb0;
+      font-size: 0.85rem;
+    }
+
+    .featured-card .resource-link {
+      color: #e8a87c;
+      margin-top: 0.6rem;
+    }
+
+    .featured-card .resource-link:hover {
+      color: #f5d0a9;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <p class="eyebrow">EU Regulation 2024/2847</p>
+      <h1>Cyber<br><em>Resilience</em><br>Act</h1>
+      <p class="subtitle">Resources for open source communities, stewards &amp; manufacturers</p>
+    </header>
+
+    <!-- Legal text -->
+    <div class="featured-card">
+      <p class="resource-title">Official Legal Text</p>
+      <p class="resource-desc">The full CRA regulation — requirements, scope, and obligations.</p>
+      <a class="resource-link" href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng" target="_blank" rel="noopener">
+        eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
+      </a>
+    </div>
+
+    <!-- FAQs by Audience -->
+    <section>
+      <span class="section-label">FAQs by Audience</span>
+      <hr class="rule" />
+
+      <div class="resource">
+        <p class="resource-title">CRA Basics</p>
+        <p class="resource-desc">High-level overview of what the CRA is, who it applies to, and why it matters.</p>
+        <a class="resource-link" href="https://cra.orcwg.org/faq/cra-basics/" target="_blank" rel="noopener">cra.orcwg.org/faq/cra-basics/</a>
+      </div>
+
+      <div class="resource">
+        <p class="resource-title">From Manufacturers</p>
+        <p class="resource-desc">Guidance on obligations for organisations placing products on the EU market.</p>
+        <a class="resource-link" href="https://cra.orcwg.org/faq/manufacturers/" target="_blank" rel="noopener">cra.orcwg.org/faq/manufacturers/</a>
+      </div>
+
+      <div class="resource">
+        <p class="resource-title">For Stewards</p>
+        <p class="resource-desc">Clarifies responsibilities for open source stewards and foundations.</p>
+        <a class="resource-link" href="https://cra.orcwg.org/faq/stewards/" target="_blank" rel="noopener">cra.orcwg.org/faq/stewards/</a>
+      </div>
+
+      <div class="resource">
+        <p class="resource-title">For Projects</p>
+        <p class="resource-desc">Practical implications for open source projects and contributors.</p>
+        <a class="resource-link" href="https://cra.orcwg.org/faq/projects/" target="_blank" rel="noopener">cra.orcwg.org/faq/projects/</a>
+      </div>
+    </section>
+
+    <!-- Identifying Components -->
+    <section>
+      <span class="section-label">Identifying the Components</span>
+      <hr class="rule" />
+
+      <div class="resource">
+        <p class="resource-title">Common Platform Enumeration (CPE)</p>
+        <p class="resource-desc">Standardised method for identifying and naming software components.</p>
+        <a class="resource-link" href="https://en.wikipedia.org/wiki/Common_Platform_Enumeration" target="_blank" rel="noopener">en.wikipedia.org/wiki/Common_Platform_Enumeration</a>
+      </div>
+
+      <div class="resource">
+        <p class="resource-title">Package URL (PURL) ECMA-427</p>
+        <p class="resource-desc">A universal identifier for software packages across ecosystems.</p>
+        <a class="resource-link" href="https://tc54.org/purl/" target="_blank" rel="noopener">tc54.org/purl/</a>
+      </div>
+    </section>
+
+    <!-- Find out more -->
+    <section>
+      <span class="section-label">Find Out More</span>
+      <hr class="rule" />
+
+      <div class="resource">
+        <p class="resource-title">ORC Working Group FAQ</p>
+        <p class="resource-desc">Central hub for CRA-related guidance tailored to open source ecosystems.</p>
+        <a class="resource-link" href="https://cra.orcwg.org/" target="_blank" rel="noopener">cra.orcwg.org</a>
+      </div>
+
+      <div class="resource">
+        <p class="resource-title">European Commission — Implementation Resources</p>
+        <p class="resource-desc">Official materials supporting CRA adoption and compliance.</p>
+        <a class="resource-link" href="https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation" target="_blank" rel="noopener">digital-strategy.ec.europa.eu/…/cyber-resilience-act-implementation</a>
+      </div>
+
+      <div class="resource">
+        <p class="resource-title">OSS Stewards &amp; CRA Whitepaper</p>
+        <p class="resource-desc">An overview of the obligations, restrictions, and penalties imposed on Stewards.</p>
+        <a class="resource-link" href="https://orcwg.org/cra/resources/d3-5-white-paper-on-open-source-software-stewards-and-cra/" target="_blank" rel="noopener">orcwg.org/cra/resources/d3-5-white-paper-on-open-source-software-stewards-and-cra/</a>
+      </div>
+
+      <div class="resource">
+        <p class="resource-title">OpenSSF CRA Resources</p>
+        <p class="resource-desc">Supplementary perspectives and best practices from the broader ecosystem.</p>
+        <a class="resource-link" href="https://openssf.org/public-policy/eu-cyber-resilience-act/" target="_blank" rel="noopener">openssf.org/public-policy/eu-cyber-resilience-act/</a>
+      </div>
+    </section>
+
+    <footer>
+      EU Regulation 2024/2847 &nbsp;·&nbsp; Cyber Resilience Act
+    </footer>
+
+  </div>
+</body>
+</html>
